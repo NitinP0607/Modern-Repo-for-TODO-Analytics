@@ -2,6 +2,9 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './configue/db.js';
+import authRouter from './routes/authRoutes.js';
+import testRouter from './routes/testRoutes.js';
+import todoRouter from './routes/todoRoutes.js';
 
 
 dotenv.config();
@@ -16,6 +19,9 @@ app.use(express.json());
 connectDB();
 
 // Test Route
+app.use("/api/test", testRouter);
+app.use("/api/todos", todoRouter);
+app.use("/api/auth", authRouter)
 app.get('/', (req, res) => {
     res.send('Todo API is running');
 });
